@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 01 - Resume &amp; Data Form</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 850px; margin: 2rem auto; padding: 0 1rem; color: #111; }
+    .header-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #999; padding-bottom: 1rem; }
+    .logo-box { width: 90px; height: 90px; background: #84cc16; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; border-radius: 12px; font-family: sans-serif; }
+    h1 { text-align: center; margin-bottom: 1rem; }
+    h3 { text-decoration: underline; margin: 1.25rem 0 0.5rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { border: 1px solid #333; padding: 0.45rem 0.6rem; text-align: left; }
+    .sig { text-align: right; margin-top: 1.5rem; }
+    hr.divider { margin: 2.5rem 0; border: 2px solid #4f46e5; }
+    .form-table td { border: none; padding: 0.4rem 0.6rem; }
+  </style>
+</head>
+<body>
+  <!-- Practice Q1: Candidate Resume -->
+  <h1>Name of Candidate</h1>
+  <div class="header-row">
+    <div class="logo-box">W3 Schools</div>
+    <div style="text-align: right;">
+      <p>E.mail: abc@gmail.com</p>
+      <p>Website: <a href="https://www.google.com">www.google.com</a></p>
+    </div>
+  </div>
+
+  <h3>1. Educational Details:</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Sr. No.</th>
+        <th>Degree</th>
+        <th>University/Board</th>
+        <th>Percentage</th>
+        <th>Grade</th>
+        <th>Passing Year</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>B.Tech [Computer Engineering]</td><td>Indian Institute of Information Technology</td><td>80%</td><td>AB</td><td>2019</td></tr>
+      <tr><td>2</td><td>H.S.C.</td><td>Gujarat Secondary and Higher Secondary Education Board</td><td>89%</td><td>AB</td><td>2015</td></tr>
+      <tr><td>3</td><td>S.S.C.</td><td>Gujarat Secondary and Higher Secondary Education Board</td><td>91%</td><td>AA</td><td>2013</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. Hobbies:</h3>
+  <ul>
+    <li>Reading</li>
+    <li>Cricket</li>
+    <li>Movies</li>
+  </ul>
+
+  <h3>3. Seminars &amp; Projects:</h3>
+  <ul>
+    <li>Participated in seminar about <strong><u>"Ethical hacking."</u></strong></li>
+    <li>Project done on subject <strong><u>"Cyber Security."</u></strong></li>
+  </ul>
+
+  <h3>4. Personal Details:</h3>
+  <ul>
+    <li><strong>Name:</strong> Abc</li>
+    <li><strong>Date Of Birth:</strong> 1<sup>st</sup> October, 1998.</li>
+    <li><strong>Nationality:</strong> Indian</li>
+    <li><strong>Languages Known:</strong> Gujarati, Hindi, and English</li>
+  </ul>
+
+  <div class="sig">
+    <p><strong>Signature</strong></p>
+    <p>Name of Candidate</p>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Practice Q2: DATA-FORM -->
+  <h2 style="text-align: center; text-decoration: underline;">DATA-FORM</h2>
+  <form>
+    <table class="form-table">
+      <tr>
+        <td>Name</td><td>:</td>
+        <td><input type="text" name="name" required /></td>
+      </tr>
+      <tr>
+        <td>Password</td><td>:</td>
+        <td><input type="password" name="password" required /></td>
+      </tr>
+      <tr>
+        <td>Gender</td><td>:</td>
+        <td>
+          <label><input type="radio" name="gender" value="Male" /> Male</label>
+          <label><input type="radio" name="gender" value="Female" /> Female</label>
+          <label><input type="radio" name="gender" value="Other" /> Other</label>
+        </td>
+      </tr>
+      <tr>
+        <td>Hobbies</td><td>:</td>
+        <td>
+          <label><input type="checkbox" name="hobbies" value="Reading" /> Reading</label>
+          <label><input type="checkbox" name="hobbies" value="Music" /> Music</label>
+          <label><input type="checkbox" name="hobbies" value="Sports" /> Sports</label>
+        </td>
+      </tr>
+      <tr>
+        <td>State</td><td>:</td>
+        <td>
+          <select name="state">
+            <option>Gujarat</option>
+            <option>Maharashtra</option>
+            <option>Karnataka</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Pincode</td><td>:</td>
+        <td><input type="text" name="pincode" maxlength="6" /></td>
+      </tr>
+      <tr>
+        <td>Photo</td><td>:</td>
+        <td><input type="file" name="photo" accept="image/*" /></td>
+      </tr>
+      <tr>
+        <td>Languages Known</td><td>:</td>
+        <td>
+          <select name="languages" multiple size="3">
+            <option>English</option>
+            <option>Hindi</option>
+            <option>Gujarati</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="3" style="text-align: center; padding-top: 1rem;">
+          <button type="submit">Submit</button>
+          <button type="reset">Reset</button>
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>

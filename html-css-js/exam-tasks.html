@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WP Practical - JS Exam Tasks</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; padding: 2rem; color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; max-width: 1000px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.25rem; }
+    h2 { font-size: 1.1rem; margin-bottom: 0.75rem; color: #4f46e5; }
+    input { width: 100%; padding: 0.5rem; margin-bottom: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    button { padding: 0.45rem 0.9rem; border: none; border-radius: 6px; background: #4f46e5; color: #fff; cursor: pointer; margin-right: 0.4rem; }
+    button.sec { background: #e2e8f0; color: #0f172a; }
+    .result { margin-top: 0.75rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <!-- 1. Array & Largest Number -->
+    <div class="card">
+      <h2>1. Array &amp; Largest Number</h2>
+      <input type="text" id="arrInput" value="12, 45, 7, 89, 23" placeholder="Comma-separated numbers" />
+      <button id="findMaxBtn">Find Largest</button>
+      <p id="maxResult" class="result"></p>
+    </div>
+
+    <!-- 2. Counter -->
+    <div class="card">
+      <h2>2. Counter</h2>
+      <p id="countVal" style="font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem;">0</p>
+      <button id="incBtn">+</button>
+      <button id="decBtn" class="sec">-</button>
+      <button id="resetBtn" class="sec">Reset</button>
+    </div>
+
+    <!-- 3. Text Size Increase Button -->
+    <div class="card">
+      <h2>3. Text Size Control</h2>
+      <p id="sampleText" style="font-size: 16px; margin-bottom: 0.75rem;">
+        Click the button to change my text size!
+      </p>
+      <button id="incTextBtn">Increase Size (+2px)</button>
+      <button id="decTextBtn" class="sec">Decrease Size</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Array & Largest Number
+    document.getElementById('findMaxBtn').addEventListener('click', () => {
+      const raw = document.getElementById('arrInput').value;
+      const arr = raw.split(',').map((n) => Number(n.trim())).filter((n) => !isNaN(n));
+      if (arr.length === 0) {
+        document.getElementById('maxResult').textContent = 'Enter valid numbers.';
+        return;
+      }
+      let largest = arr[0];
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > largest) largest = arr[i];
+      }
+      document.getElementById('maxResult').textContent = `Array: [${arr.join(', ')}] → Largest: ${largest}`;
+    });
+
+    // 2. Counter
+    let count = 0;
+    const countEl = document.getElementById('countVal');
+    document.getElementById('incBtn').addEventListener('click', () => { countEl.textContent = ++count; });
+    document.getElementById('decBtn').addEventListener('click', () => { countEl.textContent = --count; });
+    document.getElementById('resetBtn').addEventListener('click', () => { count = 0; countEl.textContent = count; });
+
+    // 3. Text Size Increase Button
+    let fontSize = 16;
+    const textEl = document.getElementById('sampleText');
+    document.getElementById('incTextBtn').addEventListener('click', () => {
+      fontSize += 2;
+      textEl.style.fontSize = fontSize + 'px';
+    });
+    document.getElementById('decTextBtn').addEventListener('click', () => {
+      if (fontSize > 10) {
+        fontSize -= 2;
+        textEl.style.fontSize = fontSize + 'px';
+      }
+    });
+  </script>
+</body>
+</html>

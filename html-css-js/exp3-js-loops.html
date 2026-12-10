@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 03 - JS Control Flow &amp; Loops (All Examples + 11 Qs)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; padding: 1.5rem; color: #0f172a; }
+    h1 { text-align: center; margin-bottom: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; max-width: 1200px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+    .card h3 { font-size: 1rem; color: #4f46e5; margin-bottom: 0.5rem; }
+    input, select { width: 100%; padding: 0.45rem; margin-bottom: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    button { padding: 0.4rem 0.85rem; background: #4f46e5; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    pre { background: #f1f5f9; padding: 0.5rem; border-radius: 6px; margin-top: 0.6rem; font-size: 0.85rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Exp 03: JS Control Flow &amp; Loops Practice</h1>
+  <div class="grid">
+    <!-- Examples -->
+    <div class="card">
+      <h3>Ex 1: Temp Converter (switch)</h3>
+      <input type="number" id="exTempVal" value="100" />
+      <select id="exTempScale"><option value="F">F to C</option><option value="C">C to F</option></select>
+      <button onclick="runTemp()">Convert</button>
+      <pre id="outTemp"></pre>
+    </div>
+
+    <div class="card">
+      <h3>Ex 2: Even &amp; Odd Sum in Array</h3>
+      <input type="text" id="exEvenOdd" value="1,2,3,4,5,6" />
+      <button onclick="runEvenOdd()">Calculate</button>
+      <pre id="outEvenOdd"></pre>
+    </div>
+
+    <!-- Practice Q1 -->
+    <div class="card">
+      <h3>Q1: FizzBuzz + Prime (1 to 20)</h3>
+      <button onclick="runFizzBuzzPrime()">Run 1-20</button>
+      <pre id="outQ1"></pre>
+    </div>
+
+    <!-- Practice Q2 -->
+    <div class="card">
+      <h3>Q2: Grade Classification</h3>
+      <input type="number" id="q2Score" value="55" min="0" max="100" />
+      <button onclick="runGrade()">Get Grade</button>
+      <pre id="outQ2"></pre>
+    </div>
+
+    <!-- Practice Q3 -->
+    <div class="card">
+      <h3>Q3: Cyclic Number Matrix (n)</h3>
+      <input type="number" id="q3N" value="4" min="1" max="9" />
+      <button onclick="runMatrix()">Generate</button>
+      <pre id="outQ3"></pre>
+    </div>
+
+    <!-- Practice Q4 -->
+    <div class="card">
+      <h3>Q4: Factorial with Validation</h3>
+      <input type="number" id="q4N" value="5" />
+      <button onclick="runFactorial()">Calculate</button>
+      <pre id="outQ4"></pre>
+    </div>
+
+    <!-- Practice Q5 -->
+    <div class="card">
+      <h3>Q5: Prime Number Checker</h3>
+      <input type="number" id="q5N" value="17" />
+      <button onclick="runPrime()">Check Prime</button>
+      <pre id="outQ5"></pre>
+    </div>
+
+    <!-- Practice Q6 -->
+    <div class="card">
+      <h3>Q6: Common Elements (2 Arrays)</h3>
+      <input type="text" id="q6A" value="1,2,3,4" />
+      <input type="text" id="q6B" value="3,4,5,6" />
+      <button onclick="runCommon()">Find Common</button>
+      <pre id="outQ6"></pre>
+    </div>
+
+    <!-- Practice Q7 -->
+    <div class="card">
+      <h3>Q7: Largest Number in Array</h3>
+      <input type="text" id="q7Arr" value="12, 89, 34, 99, 7" />
+      <button onclick="runLargest()">Find Largest</button>
+      <pre id="outQ7"></pre>
+    </div>
+
+    <!-- Practice Q8 -->
+    <div class="card">
+      <h3>Q8: Fibonacci Sequence (n)</h3>
+      <input type="number" id="q8N" value="6" />
+      <button onclick="runFib()">Generate</button>
+      <pre id="outQ8"></pre>
+    </div>
+
+    <!-- Practice Q9 -->
+    <div class="card">
+      <h3>Q9: Multiplication Table (1..n)</h3>
+      <input type="number" id="q9N" value="4" />
+      <button onclick="runTable()">Generate</button>
+      <pre id="outQ9"></pre>
+    </div>
+
+    <!-- Practice Q10 -->
+    <div class="card">
+      <h3>Q10: Rotate Array Right by n</h3>
+      <input type="text" id="q10Arr" value="1,2,3,4,5" />
+      <input type="number" id="q10K" value="2" />
+      <button onclick="runRotate()">Rotate</button>
+      <pre id="outQ10"></pre>
+    </div>
+
+    <!-- Practice Q11 -->
+    <div class="card">
+      <h3>Q11: Sum of Digits</h3>
+      <input type="number" id="q11N" value="1234" />
+      <button onclick="runDigitSum()">Sum Digits</button>
+      <pre id="outQ11"></pre>
+    </div>
+  </div>
+
+  <script>
+    function isPrime(num) {
+      if (num < 2) return false;
+      for (let i = 2; i <= Math.sqrt(num); i++) {
+        if (num % i === 0) return false;
+      }
+      return true;
+    }
+
+    function runTemp() {
+      const val = Number(document.getElementById('exTempVal').value);
+      const scale = document.getElementById('exTempScale').value;
+      let res = '';
+      switch (scale) {
+        case 'C': res = `${val}°C = ${((val * 9) / 5 + 32).toFixed(2)}°F`; break;
+        case 'F': res = `${val}°F = ${(((val - 32) * 5) / 9).toFixed(2)}°C`; break;
+      }
+      document.getElementById('outTemp').textContent = res;
+    }
+
+    function runEvenOdd() {
+      const arr = document.getElementById('exEvenOdd').value.split(',').map(Number);
+      let evenSum = 0, oddSum = 0;
+      for (let i = 0; i < arr.length; i++) {
+        if (arr[i] % 2 === 0) evenSum += arr[i];
+        else oddSum += arr[i];
+      }
+      document.getElementById('outEvenOdd').textContent = JSON.stringify({ evenSum, oddSum });
+    }
+
+    function runFizzBuzzPrime() {
+      const lines = [];
+      for (let i = 1; i <= 20; i++) {
+        let out = '';
+        if (i % 3 === 0 && i % 5 === 0) out = 'FizzBuzz';
+        else if (i % 3 === 0) out = 'Fizz';
+        else if (i % 5 === 0) out = 'Buzz';
+        else out = String(i);
+        if (isPrime(i)) out += ' Prime';
+        lines.push(`${i}: ${out}`);
+      }
+      document.getElementById('outQ1').textContent = lines.join('\n');
+    }
+
+    function runGrade() {
+      const score = Number(document.getElementById('q2Score').value);
+      let grade = 'F';
+      if (score >= 90) grade = 'A';
+      else if (score >= 80) grade = 'B';
+      else if (score >= 70) grade = 'C';
+      else if (score >= 60) grade = 'D';
+      let msg = '';
+      switch (grade) {
+        case 'F': msg = 'F - Needs Improvement'; break;
+        default: msg = grade;
+      }
+      document.getElementById('outQ2').textContent = msg;
+    }
+
+    function runMatrix() {
+      const n = Number(document.getElementById('q3N').value);
+      let out = '';
+      for (let i = 0; i < n; i++) {
+        let row = [];
+        for (let j = 0; j < n; j++) {
+          row.push(((i + j) % n) + 1);
+        }
+        out += row.join(' ') + '\n';
+      }
+      document.getElementById('outQ3').textContent = out;
+    }
+
+    function runFactorial() {
+      const n = Number(document.getElementById('q4N').value);
+      if (!Number.isInteger(n) || n < 0) {
+        document.getElementById('outQ4').textContent = 'Invalid input';
+        return;
+      }
+      let fact = 1;
+      for (let i = 2; i <= n; i++) fact *= i;
+      document.getElementById('outQ4').textContent = `${n}! = ${fact}`;
+    }
+
+    function runPrime() {
+      const n = Number(document.getElementById('q5N').value);
+      document.getElementById('outQ5').textContent = isPrime(n) ? 'Prime' : 'Not Prime';
+    }
+
+    function runCommon() {
+      const a = document.getElementById('q6A').value.split(',').map((x) => x.trim());
+      const b = document.getElementById('q6B').value.split(',').map((x) => x.trim());
+      const common = [];
+      for (let i = 0; i < a.length; i++) {
+        for (let j = 0; j < b.length; j++) {
+          if (a[i] === b[j] && !common.includes(a[i])) common.push(a[i]);
+        }
+      }
+      document.getElementById('outQ6').textContent = `[${common.join(', ')}]`;
+    }
+
+    function runLargest() {
+      const raw = document.getElementById('q7Arr').value.trim();
+      if (!raw) { document.getElementById('outQ7').textContent = 'Array is empty'; return; }
+      const arr = raw.split(',').map(Number);
+      let max = arr[0];
+      for (let i = 1; i < arr.length; i++) if (arr[i] > max) max = arr[i];
+      document.getElementById('outQ7').textContent = `Largest: ${max}`;
+    }
+
+    function runFib() {
+      const n = Number(document.getElementById('q8N').value);
+      if (n <= 0) { document.getElementById('outQ8').textContent = '[]'; return; }
+      const fib = [0];
+      if (n > 1) fib.push(1);
+      for (let i = 2; i < n; i++) fib.push(fib[i - 1] + fib[i - 2]);
+      document.getElementById('outQ8').textContent = JSON.stringify(fib);
+    }
+
+    function runTable() {
+      const n = Number(document.getElementById('q9N').value);
+      let out = '';
+      for (let i = 1; i <= n; i++) {
+        let row = [];
+        for (let j = 1; j <= n; j++) row.push(i * j);
+        out += row.join(' ') + '\n';
+      }
+      document.getElementById('outQ9').textContent = out;
+    }
+
+    function runRotate() {
+      const arr = document.getElementById('q10Arr').value.split(',').map((x) => Number(x.trim()));
+      const k = Number(document.getElementById('q10K').value) % arr.length;
+      for (let i = 0; i < k; i++) {
+        arr.unshift(arr.pop());
+      }
+      document.getElementById('outQ10').textContent = JSON.stringify(arr);
+    }
+
+    function runDigitSum() {
+      let n = Math.abs(Number(document.getElementById('q11N').value));
+      let sum = 0;
+      while (n > 0) {
+        sum += n % 10;
+        n = Math.floor(n / 10);
+      }
+      document.getElementById('outQ11').textContent = `Sum of digits: ${sum}`;
+    }
+  </script>
+</body>
+</html>

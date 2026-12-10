@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WP Practical - HTML, CSS & JS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <h1 class="brand">Student Portal</h1>
+      <nav class="nav-links">
+        <a href="#cards">Topics</a>
+        <a href="#table-section">Schedule</a>
+        <a href="#form-section">Register</a>
+      </nav>
+      <button id="themeBtn" class="btn btn-outline">Toggle Dark</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Unit 1: HTML Structure & CSS Grid -->
+    <section id="cards" class="section">
+      <h2>Web Programming Topics</h2>
+      <div id="cardGrid" class="grid"></div>
+    </section>
+
+    <!-- Unit 1: HTML Table -->
+    <section id="table-section" class="section">
+      <h2>Lab Schedule</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Unit</th>
+            <th>Topic</th>
+            <th>Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>HTML &amp; CSS Basics</td>
+            <td>04</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>JavaScript &amp; DOM Manipulation</td>
+            <td>06</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>React.js &amp; Router</td>
+            <td>06</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Unit 2: Form Validation & DOM Events -->
+    <section id="form-section" class="section">
+      <h2>Student Registration (DOM &amp; Events)</h2>
+      <div class="two-col">
+        <form id="studentForm" class="card">
+          <div class="form-group">
+            <label for="studentName">Full Name</label>
+            <input type="text" id="studentName" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="studentRoll">Roll No</label>
+            <input type="text" id="studentRoll" placeholder="e.g. 60004230001" required />
+          </div>
+          <div class="form-group">
+            <label for="studentBranch">Branch</label>
+            <select id="studentBranch">
+              <option value="CSE">CSE</option>
+              <option value="IT">IT</option>
+              <option value="AIDS">AIDS</option>
+            </select>
+          </div>
+          <p id="formError" class="error-text"></p>
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </form>
+
+        <div class="card">
+          <h3>Registered Students (<span id="studentCount">0</span>)</h3>
+          <ul id="studentList" class="student-list"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>WP Lab • Units 1 &amp; 2 (HTML, CSS, JavaScript)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

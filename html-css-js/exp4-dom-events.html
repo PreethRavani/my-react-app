@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 04 - DOM Manipulation &amp; Event Handling (All 10 Qs)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; padding: 1.5rem; color: #0f172a; }
+    h1 { text-align: center; margin-bottom: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; max-width: 1200px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; }
+    .card h3 { font-size: 0.98rem; color: #4f46e5; margin-bottom: 0.5rem; }
+    input, select { width: 100%; padding: 0.45rem; margin-bottom: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    button { padding: 0.4rem 0.85rem; background: #4f46e5; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+    button:disabled { background: #94a3b8; cursor: not-allowed; }
+    .box-hover { padding: 0.75rem; border: 1px dashed #94a3b8; border-radius: 6px; text-align: center; }
+    .move-track { position: relative; height: 48px; background: #f1f5f9; border-radius: 6px; overflow: hidden; margin-bottom: 0.5rem; }
+    .mover { width: 40px; height: 40px; background: #4f46e5; border-radius: 6px; position: absolute; top: 4px; left: 4px; transition: left 0.4s ease; }
+  </style>
+</head>
+<body>
+  <h1>Exp 04: DOM Manipulation &amp; Event Handling</h1>
+  <div class="grid">
+    <!-- Ex 1 & Q1 -->
+    <div class="card">
+      <h3>Ex 1 &amp; Q1: mouseenter / mouseleave</h3>
+      <div id="hoverBox" class="box-hover">Hover over me and move out!</div>
+    </div>
+
+    <!-- Ex 2 -->
+    <div class="card">
+      <h3>Ex 2: Detect Enter Key (keydown)</h3>
+      <input type="text" id="enterInput" placeholder="Type and press Enter" />
+      <p id="enterOut"></p>
+    </div>
+
+    <!-- Q2 -->
+    <div class="card">
+      <h3>Q2: Click Event Alert</h3>
+      <button id="alertBtn">Show Alert</button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="card">
+      <h3>Q3: Email Validation</h3>
+      <form id="emailForm">
+        <input type="text" id="emailInput" placeholder="Enter email" />
+        <button type="submit">Validate</button>
+        <p id="emailMsg"></p>
+      </form>
+    </div>
+
+    <!-- Q4 -->
+    <div class="card">
+      <h3>Q4: Toggle Div Visibility</h3>
+      <button id="toggleBtn">Toggle Box</button>
+      <div id="toggleBox" style="margin-top:0.5rem; padding:0.5rem; background:#eef2ff;">Hello! I can hide/show.</div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="card">
+      <h3>Q5: Double-Click Image Swap</h3>
+      <img id="swapImg" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><rect width='120' height='60' fill='%234f46e5'/><text x='15' y='35' fill='white' font-size='14'>Image 1 (dblclick)</text></svg>" alt="Swap" style="cursor:pointer;" />
+    </div>
+
+    <!-- Q6 & Q9 -->
+    <div class="card">
+      <h3>Q6 &amp; Q9: Disable Submit Until Filled + Success</h3>
+      <form id="contactForm">
+        <input type="text" id="cName" placeholder="Name (required)" />
+        <input type="text" id="cMsg" placeholder="Message (required)" />
+        <button type="submit" id="cSubmit" disabled>Send</button>
+        <p id="cSuccess"></p>
+      </form>
+    </div>
+
+    <!-- Q7 -->
+    <div class="card">
+      <h3>Q7: Window Resize Font Size</h3>
+      <p id="resizePara">Resize the browser window to change my font size!</p>
+    </div>
+
+    <!-- Q8 -->
+    <div class="card">
+      <h3>Q8: Dropdown Change Event</h3>
+      <select id="citySelect">
+        <option value="Mumbai">Mumbai</option>
+        <option value="Pune">Pune</option>
+        <option value="Delhi">Delhi</option>
+      </select>
+      <p id="cityOut">Selected: Mumbai</p>
+    </div>
+
+    <!-- Q10 -->
+    <div class="card">
+      <h3>Q10: Animate Box on Click</h3>
+      <div class="move-track"><div id="moverBox" class="mover"></div></div>
+      <button id="moveBtn">Move Box</button>
+    </div>
+  </div>
+
+  <script>
+    // Ex 1 & Q1
+    const hoverBox = document.getElementById('hoverBox');
+    hoverBox.addEventListener('mouseenter', () => { hoverBox.style.backgroundColor = '#eef2ff'; });
+    hoverBox.addEventListener('mouseleave', () => { hoverBox.style.backgroundColor = '#fff'; hoverBox.style.color = '#dc2626'; });
+
+    // Ex 2
+    document.getElementById('enterInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('enterOut').textContent = 'Enter key pressed: ' + e.target.value;
+    });
+
+    // Q2
+    document.getElementById('alertBtn').addEventListener('click', () => alert('Button clicked!'));
+
+    // Q3
+    document.getElementById('emailForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('emailInput').value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+      const msg = document.getElementById('emailMsg');
+      msg.textContent = valid ? 'Valid email!' : 'Invalid email format!';
+      msg.style.color = valid ? '#16a34a' : '#dc2626';
+    });
+
+    // Q4
+    document.getElementById('toggleBtn').addEventListener('click', () => {
+      const box = document.getElementById('toggleBox');
+      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Q5
+    let imgFlag = true;
+    document.getElementById('swapImg').addEventListener('dblclick', (e) => {
+      imgFlag = !imgFlag;
+      e.target.src = imgFlag
+        ? "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><rect width='120' height='60' fill='%234f46e5'/><text x='15' y='35' fill='white' font-size='14'>Image 1</text></svg>"
+        : "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='60'><rect width='120' height='60' fill='%2310b981'/><text x='15' y='35' fill='white' font-size='14'>Image 2</text></svg>";
+    });
+
+    // Q6 & Q9
+    const cName = document.getElementById('cName');
+    const cMsg = document.getElementById('cMsg');
+    const cSubmit = document.getElementById('cSubmit');
+    function checkFields() { cSubmit.disabled = !(cName.value.trim() && cMsg.value.trim()); }
+    cName.addEventListener('input', checkFields);
+    cMsg.addEventListener('input', checkFields);
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('cSuccess').textContent = 'Form submitted successfully!';
+    });
+
+    // Q7
+    window.addEventListener('resize', () => {
+      document.getElementById('resizePara').style.fontSize = window.innerWidth < 700 ? '14px' : '18px';
+    });
+
+    // Q8
+    document.getElementById('citySelect').addEventListener('change', (e) => {
+      document.getElementById('cityOut').textContent = 'Selected: ' + e.target.value;
+    });
+
+    // Q10
+    let moved = false;
+    document.getElementById('moveBtn').addEventListener('click', () => {
+      moved = !moved;
+      document.getElementById('moverBox').style.left = moved ? '200px' : '4px';
+    });
+  </script>
+</body>
+</html>
